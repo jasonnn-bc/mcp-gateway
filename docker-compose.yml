@@ -1,0 +1,14 @@
+services:
+  mcp-gateway:
+    image: mcp-gateway
+    container_name: mcp-gateway
+    build:
+      dockerfile: Dockerfile.api
+    ports:
+      - "49994:5000"
+    networks:
+      - network-mcp
+    
+networks:
+  network-mcp:
+    external: true

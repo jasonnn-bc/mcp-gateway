@@ -1,0 +1,9 @@
+servers:
+  - id: mcp-overpass
+    url: http://mcp-overpass:5000/mcp
+    description: Serveur MCP spécialisé dans les requêtes overpass osm3s
+    protocol: sse
+
+  - id: fake-mcp
+    url: http://fake-mcp:12345/mcp
+    description: Serveur MCP qui simule des outils 

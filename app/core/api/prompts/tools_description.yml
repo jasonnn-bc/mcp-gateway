@@ -1,0 +1,115 @@
+tools:
+  list:
+    id: list
+    title: "Liste des serveurs MCP"
+    short: "Liste les serveurs MCP disponibles répertoriés le proxy mcp"
+    long: |
+      ### But
+      Liste les serveurs MCP disponibles répertoriés le proxy mcp.
+      
+      ### Argument attendu
+      - Aucun argument attendu
+
+      ### Comportement attendu
+      - Interroge l'endpoint /status de chaque serveur mcp répertorié pour connaitre sa disponibilité
+      - Récupère uniquement les serveurs MCP ayant le status OK
+
+      ### Résultat
+      - Renvoie un dictionnaire contenant le nom du serveur mcp en clé et ses détails
+
+      ### Exemples d'entrée/sortie
+      - Entrée: Aucune
+      - Sortie: {"mcp1" : {"id": id, "title": titre, "short": short_description, "long": long_description},
+      "mcp2": ...}
+
+      ### Erreurs et limites
+      - Non spécifié
+    error_prompt: |
+      Outil testé : list
+      Impossible de récupérer la liste des serveurs MCP. Voici l'erreur : {{ error }}
+ 
+  list-tools:
+    id: list-tools
+    title: "Liste les outils d'un serveur MCP"
+    short: "Liste les outils d'un serveur MCP en prenant en compte l'id"
+    long: |
+      ### But
+      Liste les outils d'un serveur MCP en prenant en compte l'id
+      
+      ### Argument attendu
+      - mcp_id (str) : id du serveur mcp
+
+      ### Comportement attendu
+      - Interroge l'endpoint /status du serveur mcp 
+      - Utilise le protocole mcp pour lister les outils list/tools
+
+      ### Résultat
+      - Renvoie un dictionnaire contenant les outils du serveur MCP
+
+      ### Exemples d'entrée/sortie
+      - Entrée: id (str)
+      - Sortie: {"outil1" : {"id": id, "title": titre, "short": short_description, "long": long_description},
+      "outil2": ...}
+
+      ### Erreurs et limites
+      - Non spécifié
+    error_prompt: |
+      Outil testé : list-tools
+      Impossible de récupérer la liste des outils. Voici l'erreur : {{ error }}
+
+  call-tool:
+    id: call-tool
+    title: "Exécute l'outil d'un MCP distant"
+    short: "Exécute l'outil d'un MCP distant en prenant en compte l'id"
+    long: |
+      ### But
+      Exécute l'outil d'un MCP distant en prenant en compte l'id
+      
+      ### Argument attendu
+      - mcp_id (str) : id du serveur mcp
+      - tool_name (str) : Nom de l'outil
+      - arguments (dict) : paramètres de l'outil clé : nom du paramètre, valeur : valeur du paramètre
+
+      ### Comportement attendu
+      - Utilise le protocole mcp pour lister les outils call/tool
+
+      ### Résultat
+      - Renvoie un dictionnaire contenant le résultat
+
+      ### Exemples d'entrée/sortie
+      - Entrée: mcp_id (str), mcp_id (str), arguments (dict)
+      - Sortie: {"response": "my_call"}
+
+      ### Erreurs et limites
+      - Non spécifié
+    error_prompt: |
+      Outil testé : call-tool
+      Impossible d'appeler l'outil. Voici l'erreur : {{ error }}
+      Instruction : Fais ce que bon te semble pour corriger l'erreur en prenant en compte l'erreur ci dessus
+
+  status:
+    id: status
+    title: "Récupère le status d'un serveur MCP"
+    short: "Récupère le status d'un serveur MCP distant en prenant en compte /api/status"
+    long: |
+      ### But
+      Récupère le status d'un serveur MCP distant en prenant en compte /api/status
+      
+      ### Argument attendu
+      - mcp_id (str) : id du serveur mcp
+
+      ### Comportement attendu
+      - Utilise un simple GET sur /api/status
+
+      ### Résultat
+      - Renvoie un dictionnaire contenant le status : {"status": "on"} ou {"status": "off"}
+
+      ### Exemples d'entrée/sortie
+      - Entrée: get_mcp_status("cool-mcp")
+      - Sortie: {"status": "on"}
+
+      ### Erreurs et limites
+      - Non spécifié
+    error_prompt: |
+      Outil testé : status
+      Impossible de récupérer le status. Voici l'erreur : {{ error }}

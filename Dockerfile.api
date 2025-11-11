@@ -1,0 +1,11 @@
+FROM fastapi-mcp
+
+WORKDIR /app
+
+ADD app /app
+
+COPY mcp_servers.yml .
+
+USER fanlab
+
+CMD ["python", "main.py"]
